@@ -1,0 +1,21 @@
+CREATE TABLE app_users (
+    id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    display_name VARCHAR(100) NOT NULL,
+    email VARCHAR(254) NOT NULL UNIQUE,
+    password_hash VARCHAR(100) NOT NULL,
+    role VARCHAR(10) NOT NULL,
+    enabled BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE app_setup (id INT NOT NULL PRIMARY KEY);
+INSERT INTO app_setup (id) VALUES (1);
+ALTER TABLE loans ADD COLUMN owner_id BIGINT;
+ALTER TABLE loans ADD CONSTRAINT fk_loan_owner FOREIGN KEY (owner_id) REFERENCES app_users(id);
+CREATE INDEX idx_loan_owner ON loans(owner_id);
+CREATE TABLE admin_audit (
+    id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    actor_id BIGINT NOT NULL,
+    target_id BIGINT NOT NULL,
+    description VARCHAR(250) NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

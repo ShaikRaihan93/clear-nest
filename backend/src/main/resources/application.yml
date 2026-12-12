@@ -1,0 +1,31 @@
+server:
+  port: ${PORT:9088}
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        http-only: true
+        same-site: lax
+        secure: ${COOKIE_SECURE:false}
+  error:
+    include-message: never
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mariadb://localhost:3311/loanplanner}
+    username: ${DB_USER:loanplanner}
+    password: ${DB_PASSWORD:loanplanner_dev}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+app:
+  setup-token: ${APP_SETUP_TOKEN:}

@@ -1,0 +1,44 @@
+# Local secrets and generated admin credentials
+.env
+.env.*
+!.env.example
+.admin-credentials*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+
+# Gradle and backend build outputs (keep the Gradle wrapper JAR)
+.gradle/
+**/build/
+
+# Frontend dependencies and generated assets
+**/node_modules/
+frontend/dist/
+.vite/
+coverage/
+
+# Logs and test/runtime artifacts
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+qa/__pycache__/
+__pycache__/
+*.py[cod]
+backups/
+*.sql.gz
+*.dump
+
+# Editor and operating-system files
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

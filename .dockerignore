@@ -1,0 +1,13 @@
+.git
+.gradle
+**/build
+**/node_modules
+**/dist
+.env
+.env.*
+.admin-credentials*
+.idea
+.vscode
+**/__pycache__
+*.log
+backups

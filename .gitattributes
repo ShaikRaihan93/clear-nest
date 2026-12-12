@@ -1,0 +1,4 @@
+# Keep source consistent while preserving Windows batch-file line endings.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.jar binary
